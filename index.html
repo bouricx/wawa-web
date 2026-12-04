@@ -1,0 +1,202 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>A Little World Just For You</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=IBM+Plex+Sans+Thai:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--p1:#f7c8d8;--p2:#d9ccf2;--p3:#c9e2f5;--rose:#c98b86;--bg:#fff8f1;--ink:#4a3a40;--card:rgba(255,255,255,.62);--bd:rgba(201,139,134,.35);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#2a2230;--ink:#f6e9ee;--card:rgba(60,48,70,.6);--bd:rgba(247,200,216,.3)}}
+*{box-sizing:border-box}html,body{height:100%;margin:0}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:'IBM Plex Sans Thai','Noto Sans Thai',sans-serif;color:var(--ink);background:radial-gradient(circle at 20% 10%,var(--p1),transparent 50%),radial-gradient(circle at 85% 30%,var(--p2),transparent 50%),radial-gradient(circle at 40% 95%,var(--p3),transparent 55%),var(--bg);overflow:hidden}
+h1,h2,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:.01em}
+h1{font-size:clamp(34px,8vw,64px);margin:.2em 0}h2{font-size:clamp(28px,6vw,44px);margin:0 0 .4em}
+.scr{position:fixed;inset:0;overflow-y:auto;padding:max(28px,env(safe-area-inset-top,0px)) 20px 90px;display:none;opacity:0;text-align:center}
+.scr.on{display:block;animation:in .8s forwards}@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.wrap{max-width:860px;margin:0 auto;min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.btn{font:inherit;border:1px solid var(--bd);background:linear-gradient(135deg,var(--p1),var(--p2));color:#4a3a40;padding:13px 28px;border-radius:99px;cursor:pointer;box-shadow:0 8px 24px rgba(201,139,134,.3);transition:transform .2s,box-shadow .2s}
+.btn:hover{box-shadow:0 12px 30px rgba(201,139,134,.45)}.btn.sm{padding:7px 14px;font-size:13px}.btn.ghost{background:var(--card)}
+.glass{background:var(--card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--bd);border-radius:22px;padding:22px;box-shadow:0 10px 40px rgba(201,139,134,.18)}
+.sub{opacity:.8;line-height:1.9;max-width:34em;white-space:pre-line}
+#hearts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#hearts i{position:absolute;bottom:-30px;color:var(--rose);opacity:.35;font-style:normal;animation:fl linear infinite}
+@keyframes fl{to{transform:translateY(-112vh) rotate(25deg)}}
+.spk{position:fixed;pointer-events:none;z-index:99;color:var(--rose);animation:sp .8s forwards}@keyframes sp{to{opacity:0;transform:translateY(16px) scale(.3)}}
+.pol{background:#fff;padding:10px 10px 14px;border-radius:4px;box-shadow:0 8px 24px rgba(0,0,0,.18);color:#4a3a40;position:relative;width:200px;transition:transform .3s}
+.pol:nth-child(odd){transform:rotate(-2.5deg)}.pol:nth-child(even){transform:rotate(2deg)}.pol:hover{transform:rotate(0) scale(1.04)}
+.pol .ph{aspect-ratio:1;background:linear-gradient(135deg,var(--p1),var(--p3));display:grid;place-items:center;overflow:hidden;cursor:pointer;font-size:13px}
+.pol img{width:100%;height:100%;object-fit:cover;display:block}.pol input.cap{width:100%;border:0;border-bottom:1px dashed #ccb;margin-top:8px;font:inherit;font-size:13px;text-align:center;background:transparent;color:inherit}
+.pol .lb{font-size:13px;margin-top:8px}.pol .ctl{display:flex;gap:4px;justify-content:center;margin-top:6px}
+.grid{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;width:100%}
+#cake{width:240px;max-width:70vw}.flame{cursor:pointer;transform-origin:center bottom;animation:fk .5s infinite alternate}.out .flame{display:none}@keyframes fk{to{transform:scale(1.15,.9)}}
+.card{width:min(520px,100%);animation:in .6s}textarea,input[type=text],input[type=date],input[type=color]{font:inherit;color:inherit;width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--card)}
+textarea{min-height:110px;resize:vertical}input[type=color]{padding:2px;height:38px}
+.env{width:min(340px,86vw);height:220px;position:relative;cursor:pointer;margin:20px auto}.env .b{position:absolute;inset:0;background:#f3dfd0;border-radius:6px;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.env .fl{position:absolute;top:0;left:0;right:0;height:120px;background:#e8c9b5;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;z-index:3}
+.env .seal{position:absolute;left:50%;top:92px;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;background:#c0505e;color:#fff;display:grid;place-items:center;z-index:4;transition:opacity .4s}
+.env.open .fl{transform:rotateX(180deg);z-index:0}.env.open .seal{opacity:0}
+.paper{background:#fffaf0 repeating-linear-gradient(transparent 0 31px,#eadfcb 31px 32px);color:#4a3a40;text-align:left;padding:28px 26px;line-height:32px;white-space:pre-wrap;border-radius:6px;box-shadow:0 14px 40px rgba(0,0,0,.2);max-width:600px;width:100%;display:none}.paper.on{display:block;animation:in 1s}
+#end{background:#0c0814;color:#fff}.star{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;animation:tw 3s infinite alternate}@keyframes tw{from{opacity:.1}to{opacity:1}}
+#music{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;display:none;gap:8px;align-items:center;padding:8px 12px}#music input{width:80px}
+#gear{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;opacity:.5}
+#adm{position:fixed;top:0;bottom:0;left:0;width:min(420px,100%);background:var(--bg);z-index:80;overflow:auto;padding:max(16px,env(safe-area-inset-top,0px)) 16px 60px;transform:translateX(-102%);transition:transform .4s;text-align:left;box-shadow:6px 0 30px rgba(0,0,0,.25)}#adm.on{transform:none}
+#adm label{display:block;font-size:13px;margin:12px 0 4px;opacity:.8}#adm .row{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:90;display:none;place-items:center;flex-direction:column;gap:10px;color:#fff}#lb.on{display:flex}#lb img{max-width:92vw;max-height:78vh;border-radius:6px}
+#tray{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}#tray img{width:70px;height:70px;object-fit:cover;border-radius:8px}
+#toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#4a3a40;color:#fff;padding:8px 16px;border-radius:99px;z-index:120;display:none;font-size:14px}
+#cf{position:fixed;inset:0;background:rgba(40,25,35,.55);z-index:110;display:none;place-items:center;padding:16px}#cf.on{display:grid}#cf .glass{background:var(--bg);max-width:480px;width:100%;max-height:86vh;overflow:auto}#cft{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#cft img{width:92px;height:92px;object-fit:cover;border-radius:10px}
+
+html{scroll-behavior:smooth}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/><feColorMatrix values='0 0 0 0 .6 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+h1,h2{background:linear-gradient(120deg,#b76e79,#e8a9b4 45%,#9c86d6);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 10px rgba(247,200,216,.6))}
+#end h1,#end h2{background:linear-gradient(120deg,#fff,#f7c8d8 50%,#d9ccf2);-webkit-background-clip:text;background-clip:text}
+.btn{position:relative;overflow:hidden}.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.7) 50%,transparent 70%);transform:translateX(-100%);animation:sh 4.5s infinite}@keyframes sh{to{transform:translateX(100%)}}
+.pol::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:20px;transform:translateX(-50%) rotate(-3deg);background:rgba(247,200,216,.8);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.glass{box-shadow:0 10px 40px rgba(201,139,134,.2),inset 0 1px 0 rgba(255,255,255,.7)}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.45;animation:ob 16s ease-in-out infinite alternate}@keyframes ob{to{transform:translate(40px,-50px) scale(1.2)}}
+.fw{position:absolute;width:150px;opacity:.55;transform-origin:center;animation:sw 8s ease-in-out infinite alternate}@keyframes sw{to{transform:rotate(8deg) scale(1.05)}}
+.tw{position:absolute;color:#e5b97e;animation:tw 3s infinite alternate}
+#dots{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:60}#dots i{width:7px;height:7px;border-radius:50%;background:var(--rose);opacity:.25;transition:.4s}#dots i.on{opacity:1;width:22px;border-radius:9px}
+.scr:not(#end){position:fixed;z-index:2}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.scr{opacity:1}}
+</style></head><body>
+<div id="hearts"></div><div id="dots"></div><div id="toast"></div>
+<section class="scr" id="s0"><div class="wrap"><div class="serif" style="font-style:italic" id="forN"></div><h1>มีอะไรบางอย่างอยากให้เธอดู...</h1><p class="sub">วันนี้มีโลกเล็ก ๆ โลกหนึ่งที่เค้าสร้างขึ้นมาเพื่อเธอโดยเฉพาะ</p><button class="btn mag" id="open">Open Your Surprise</button></div></section>
+<section class="scr" id="s1"><div class="wrap"><h1 id="bt"></h1><p class="sub" id="bw"></p>
+<svg id="cake" viewBox="0 0 240 230"><ellipse cx="120" cy="214" rx="108" ry="12" fill="#e9d4cf"/><rect x="30" y="140" width="180" height="68" rx="14" fill="#f7c8d8"/><path d="M30 156q15 14 30 0t30 0 30 0 30 0 30 0 30 0v-8H30z" fill="#fff8f1"/><rect x="62" y="96" width="116" height="48" rx="12" fill="#d9ccf2"/><path d="M62 110q14 12 29 0t29 0 29 0 29 0v-8H62z" fill="#fff8f1"/><g fill="#c9e2f5"><rect x="92" y="62" width="8" height="36" rx="3"/><rect x="116" y="62" width="8" height="36" rx="3"/><rect x="140" y="62" width="8" height="36" rx="3"/></g><g class="flames" fill="#ffb347"><path class="flame" d="M96 56c-7-8-2-16 0-20 2 4 7 12 0 20z"/><path class="flame" d="M120 56c-7-8-2-16 0-20 2 4 7 12 0 20z"/><path class="flame" d="M144 56c-7-8-2-16 0-20 2 4 7 12 0 20z"/></g></svg>
+<button class="btn mag" id="blow">เป่าเทียน</button><p class="sub serif" id="wish" style="font-size:24px;display:none">ขอให้ทุกคำขอพรของเธอเป็นจริงนะ</p><button class="btn ghost nx" style="display:none" id="n1">ไปดูเรื่องราวของเรา</button></div></section>
+<section class="scr" id="s2"><div class="wrap"><h2>Our Story</h2><p class="sub" id="st"></p><div class="grid" id="slots"></div><button class="btn nx">ไปอัลบั้มความทรงจำ</button></div></section>
+<section class="scr" id="s3"><div class="wrap"><h2>Our Memories</h2><p class="sub">เพิ่มรูป เขียนคำบรรยาย ลากเพื่อจัดเรียง (บนมือถือใช้ปุ่ม ◀ ▶) กดรูปเพื่อดูขนาดใหญ่</p>
+<label class="btn ghost">+ เลือกรูป<input type="file" id="up" accept="image/jpeg,image/png,image/webp" multiple hidden></label><div id="tray"></div><div class="row" id="trayb" style="display:none;gap:8px"><button class="btn sm" id="tok">เพิ่มรูปทั้งหมด</button><button class="btn sm ghost" id="tno">ยกเลิก</button></div>
+<div class="grid" id="gal"></div><button class="btn nx">ไปที่คำถาม</button></div></section>
+<section class="scr" id="s4"><div class="wrap"><h2>คำถามจากเค้า</h2><div id="qa" class="glass card"></div><button class="btn ghost" id="rev">อ่านคำตอบที่บันทึกไว้</button><div id="ans" class="glass card" style="display:none;text-align:left"></div><button class="btn nx">ไปที่จดหมาย</button></div></section>
+<section class="scr" id="s5"><div class="wrap"><h2>Letter To You</h2><div class="env" id="env"><div class="b"></div><div class="fl"></div><div class="seal">♥</div></div><p class="sub" id="lh">แตะซองเพื่อเปิดจดหมาย</p><div class="paper" id="paper"></div><button class="btn ghost" id="skip" style="display:none">อ่านทั้งหมดเลย</button><button class="btn nx" id="n5" style="display:none">ฉากสุดท้าย</button></div></section>
+<section class="scr" id="end"><div class="wrap" style="position:relative;z-index:2"><img id="ci" style="width:min(300px,70vw);aspect-ratio:1;object-fit:cover;border-radius:50% 50% 14px 14px;display:none;box-shadow:0 0 60px #f7c8d8aa"><h1 id="e1" style="opacity:0;transition:opacity 2s"></h1><p class="sub" id="e2" style="opacity:0;transition:opacity 2s 1.5s"></p><h2 id="e3" style="opacity:0;transition:opacity 2s 3s"></h2><button class="btn mag" id="rp" style="opacity:0;transition:opacity 2s 4.5s">Replay Our Story</button></div></section>
+<div id="music" class="glass"><button class="btn sm" id="mp">▶</button><input type="range" id="mv" min="0" max="1" step=".05" value=".5"></div>
+<div id="cf"><div class="glass"><p id="cfn" class="serif" style="font-size:22px;margin:0 0 12px"></p><div id="cft"></div><div style="display:flex;gap:10px;justify-content:center;margin-top:16px"><button class="btn" id="cfy">ยืนยันและบันทึก</button><button class="btn ghost" id="cfc">ยกเลิก</button></div></div></div>
+<button class="btn sm ghost" id="gear">⚙</button><audio id="au" loop></audio>
+<div id="lb"><img id="lbi"><div id="lbc"></div><button class="btn sm" id="lbx">ปิด</button></div>
+<aside id="adm"><div class="row" style="position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:3"><b style="flex:1">ปรับแต่งเว็บไซต์</b><button class="btn sm" id="asv">บันทึก</button><button class="btn sm ghost" id="apv">Preview</button><button class="btn sm ghost" id="acl">ปิด</button></div><div id="ast" style="font-size:12px;opacity:.8;margin:0 0 6px"></div><div id="af"></div></aside>
+<script>
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LET=`ถึงคนที่เค้ารักที่สุด
+
+เค้าอยากบอกเธอว่า เค้ารักเธอที่สุดเลยนะ ไม่มีอะไรมาเทียบได้เลย
+
+รักทั้งคู่มากเลย วาวา ไวท์กี้
+
+เค้าอยากให้เธอรู้ว่า ไม่ว่าเส้นทางข้างหน้าจะเป็นยังไง เค้าก็ขอให้เธอได้พบเจอกับสิ่งดี ๆ เสมอ เค้าจะคอยอยู่เคียงข้างเธอ
+
+ขอให้เธอประสบความสำเร็จในทุกสิ่งที่เธอตั้งใจและหวังเอาไว้ ไม่ว่าจะเป็นอนาคตแบบไหนที่เธอเลือก ขอให้ทุกอย่างผ่านไปได้ด้วยดี
+
+ขอให้เธอมีความสุขในวัย 20 ปีนี้ ขอให้มีรอยยิ้มในทุก ๆ วัน ขอให้เหนื่อยน้อยลง เจอเรื่องร้าย ๆ น้อยลง และมีคนใจดีกับเธอมากขึ้น
+
+ถ้าวันไหนรู้สึกเหนื่อยหรือรู้สึกว่าตัวเองไม่เก่งพอ อยากให้เธอรู้ไว้นะว่าเธอเก่งมากแล้ว และเธอมีคุณค่าเสมอ ไม่จำเป็นต้องสมบูรณ์แบบในทุกวันก็ได้
+
+ขอให้ชีวิตหลังจากนี้สมหวังในทุกประการ ได้ทำในสิ่งที่รัก ได้ไปในที่ที่อยากไป และได้เป็นตัวเองในแบบที่มีความสุขที่สุด
+
+สุดท้ายนี้ ไม่ว่าเวลาจะผ่านไปนานแค่ไหน เค้าก็ยังอยากเห็นเธอเติบโต มีความสุข และได้ใช้ชีวิตในแบบที่เธอฝันไว้
+
+สุขสันต์วันเกิดนะคนเก่ง
+
+รักเธอที่สุดเลย ❤️`;
+const DEF={name:'',bt:'Happy Birthday, My Favorite Person',bw:'ขอให้วันนี้เป็นวันที่เต็มไปด้วยรอยยิ้ม\nและขอให้ทุก ๆ วันหลังจากนี้ใจดีกับเธอเสมอ',wish:'ขอให้ทุกคำขอพรของเธอเป็นจริงนะ',dt:'29 กรกฎาคม 2023 หรือ พ.ศ. 2566',st:'ตั้งแต่วันที่ 29 กรกฎาคม 2023\nวันธรรมดาวันหนึ่งก็กลายเป็นวันที่พิเศษที่สุดวันหนึ่งของเค้า',letter:LET,e1:'Thank you for being my favorite part of life.',e2:'ขอบคุณที่เข้ามาเป็นความสุขในชีวิตของเค้านะ',e3:'Happy 20th Birthday, My Love.',p1:'#f7c8d8',p2:'#d9ccf2',p3:'#c9e2f5',cover:null,photos:[],slots:{},
+qs:[{id:'q1',t:'text',on:1,q:'จำได้ไหมว่าเราเริ่มคบกันวันไหน?',ph:'พิมพ์วันที่...',rv:1},{id:'q2',t:'area',on:1,q:'มีอะไรที่อยากบอกตัวเองในอนาคตมั้ย?',ph:'ถึงตัวเราในอนาคต... อยากบอกอะไรกับตัวเองบ้างนะ'},{id:'q3',t:'area',on:1,q:'ความทรงจำไหนที่ชอบที่สุด?',ph:'เล่าให้ฟังหน่อยนะ'},{id:'q4',t:'area',on:1,q:'ถ้าเลือกย้อนเวลากลับไปได้ อยากกลับไปวันไหน?',ph:'วันไหนนะ...'},{id:'q5',t:'area',on:1,q:'มีอะไรที่อยากทำด้วยกันในอนาคตไหม?',ph:'อยากไปไหน อยากทำอะไร...'}]};
+const SL=[['first','วันแรกที่รู้จักกัน'],['mem','ความทรงจำ'],['fav','รูปที่ชอบที่สุด'],['duo','รูปคู่'],['fun','รูปตลก ๆ ของเรา']];
+let cfg,ans;const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
+const sv=()=>{try{localStorage.setItem('bw_cfg',JSON.stringify(cfg))}catch{toast('บันทึกไม่ได้ (พื้นที่เต็มหรือปิด storage)')}srvSave()};
+cfg={...DEF,...ld('bw_cfg',{})};ans=ld('bw_ans',{});
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2600)}
+// IndexedDB: รูป/เพลงเก็บเป็น Blob ไม่แปลงเป็น Base64
+const dbp=new Promise((r,j)=>{try{const q=indexedDB.open('bw',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)}catch(e){j(e)}});
+const tx=(m,fn)=>dbp.then(d=>new Promise((r,j)=>{const t=d.transaction('f',m),q=fn(t.objectStore('f'));t.oncomplete=()=>r(q&&q.result);t.onerror=()=>j(t.error)}));
+const put=(k,v)=>tx('readwrite',s=>s.put(v,k)),get=k=>tx('readonly',s=>s.get(k)),del=k=>/^(https?:|\/media\/)/.test(k)?delSrv(k):tx('readwrite',s=>s.delete(k));
+const urls={};async function url(id){if(!id)return'';if(/^(https?:|\/media\/)/.test(id))return id;if(urls[id])return urls[id];try{const b=await get(id);if(b)return urls[id]=URL.createObjectURL(b)}catch{}return''}
+async function shrink(f){const bm=await createImageBitmap(f),k=Math.min(1,1600/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=bm.width*k;c.height=bm.height*k;c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return new Promise((r,j)=>c.toBlob(b=>b?r(b):j(),'image/webp',.86))}
+const uid=()=>'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+async function saveImg(f,old){let b;try{b=await shrink(f)}catch{toast('อ่านไฟล์นี้ไม่ได้ (รองรับ JPG/PNG/WEBP ส่วน HEIC ต้องแปลงเป็น JPG ก่อน)');return null}if(SRV){const u=await upl(b,'image/webp');if(u&&old)delSrv0(old);return u}const id=uid();try{await put(id,b)}catch{toast('เบราว์เซอร์นี้เก็บรูปถาวรไม่ได้ (โหมดส่วนตัว/บล็อกการเก็บข้อมูล) รูปจะหายเมื่อปิดหน้า');urls[id]=URL.createObjectURL(b);return id}if(old){await del(old).catch(()=>{});delete urls[old]}return id}
+// theme
+function theme(){const r=document.documentElement.style;r.setProperty('--p1',cfg.p1);r.setProperty('--p2',cfg.p2);r.setProperty('--p3',cfg.p3)}
+// screens
+const ids=['s0','s1','s2','s3','s4','s5','end'];let cur=-1,sound=false;
+function go(i){$$('.scr').forEach(s=>s.classList.remove('on'));cur=i;const s=$('#'+ids[i]);s.classList.add('on');s.scrollTop=0;[renderT,()=>{},()=>{}][0];if(i==0)fill();if(i==1)fill();if(i==2)renderSlots();if(i==3)renderGal();if(i==4)renderQ(0);if(i==5)resetLetter();if(i==6)ending();$('#hearts').style.display=i==6?'none':'block'}
+function renderT(){}
+document.addEventListener('click',e=>{const n=e.target.closest('.nx');if(n)go(cur+1)});
+function fill(){$('#forN').textContent=cfg.name?'For '+cfg.name:'';$('#bt').textContent=cfg.bt;$('#bw').textContent=cfg.bw;$('#wish').textContent=cfg.wish;$('#st').textContent=cfg.st}
+// floating hearts + sparkle cursor + magnetic
+const H=$('#hearts');for(let i=0;i<16;i++){const e=document.createElement('i');e.textContent=i%3?'♥':'✿';e.style.cssText=`left:${Math.random()*100}%;font-size:${12+Math.random()*20}px;animation-duration:${12+Math.random()*14}s;animation-delay:-${Math.random()*20}s`;H.appendChild(e)}
+let lt=0;addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const n=Date.now();if(n-lt>70){lt=n;const s=document.createElement('div');s.className='spk';s.textContent='✦';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),800)}const m=e.target.closest('.mag');$$('.mag').forEach(b=>b.style.transform='');if(m){const r=m.getBoundingClientRect();m.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.15}px,${(e.clientY-r.top-r.height/2)*.25}px)`}});
+function burst(x,y,n=26){for(let i=0;i<n;i++){const s=document.createElement('div');s.className='spk';s.textContent=i%2?'♥':'✦';s.style.cssText=`left:${x}px;top:${y}px;font-size:${12+Math.random()*16}px;transition:transform 1.2s,opacity 1.2s;animation:none`;document.body.appendChild(s);requestAnimationFrame(()=>{s.style.transform=`translate(${(Math.random()-.5)*300}px,${-60-Math.random()*260}px)`;s.style.opacity=0});setTimeout(()=>s.remove(),1300)}}
+let actx;function chime(f=660){if(!sound||!au.paused)return;try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();const c=actx,o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.setValueAtTime(.06,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+1);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+1)}catch{}}
+// music
+const au=$('#au');async function loadMusic(){if(au.src)return true;if(cfg.music){au.src=cfg.music;return true}try{const b=await get('music');if(b){au.src=URL.createObjectURL(b);return true}}catch{}try{const r=await fetch('music.mp3',{method:'HEAD'});if(r.ok&&/audio|mpeg|octet/.test(r.headers.get('content-type')||'')){au.src='music.mp3';return true}}catch{}return false}
+$('#mp').onclick=()=>{if(au.paused)au.play().catch(()=>toast('เล่นเพลงไม่ได้'));else au.pause()};au.onplay=()=>$('#mp').textContent='❚❚';au.onpause=()=>$('#mp').textContent='▶';$('#mv').oninput=e=>au.volume=e.target.value;au.volume=.5;
+$('#open').onclick=async e=>{sound=true;chime(520);burst(e.clientX,e.clientY);const first=!au.src;if(await loadMusic()){$('#music').style.display='flex';if(first)au.play().catch(()=>{})}setTimeout(()=>go(1),500)};
+// candles
+$('#blow').onclick=blow;$$('.flame').forEach(f=>f.onclick=blow);
+function blow(){const c=$('#cake');if(c.classList.contains('out'))return;c.classList.add('out');chime(784);const r=c.getBoundingClientRect();burst(r.left+r.width/2,r.top+40,40);$('#blow').style.display='none';$('#wish').style.display='block';$('#n1').style.display='inline-block'}
+// story slots
+async function renderSlots(){const g=$('#slots');g.innerHTML='';for(const[k,l]of SL){const id=cfg.slots[k],u=await url(id),p=document.createElement('div');p.className='pol';p.innerHTML=`<div class="ph">${u?`<img src="${u}" alt="${esc(l)}">`:'+ เพิ่มรูป'}</div><div class="lb">${esc(l)}</div>${id?'<div class="ctl"><button class="btn sm ghost">ลบรูป</button></div>':''}`;const fi=document.createElement('input');fi.type='file';fi.accept='image/jpeg,image/png,image/webp';fi.onchange=async()=>{if(!fi.files[0])return;if(!await confirmPick([fi.files[0]]))return;const n=await saveImg(fi.files[0],id);if(n){cfg.slots[k]=n;sv();renderSlots();toast('บันทึกรูปแล้ว')}};$('.ph',p).onclick=()=>fi.click();const d=$('.ctl button',p);if(d)d.onclick=async()=>{await del(id);delete cfg.slots[k];sv();renderSlots()};g.appendChild(p)}}
+// gallery
+function confirmPick(fs){return new Promise(res=>{const th=$('#cft'),cf=$('#cf');th.innerHTML='';fs.forEach(f=>{const i=new Image();i.src=URL.createObjectURL(f);th.appendChild(i)});$('#cfn').textContent='เลือกแล้ว '+fs.length+' รูป ตรวจดูก่อนนะ';cf.classList.add('on');const done=v=>{cf.classList.remove('on');$('#cfy').onclick=$('#cfc').onclick=null;res(v)};$('#cfy').onclick=()=>done(true);$('#cfc').onclick=()=>done(false)})}
+let pend=[];$('#up').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;if(await confirmPick(fs)){let n=0;for(const f of fs){const id=await saveImg(f);if(id){cfg.photos.push({id,cap:''});n++}}sv();renderGal();toast('บันทึกแล้ว '+n+' รูป')}};
+$('#tno').onclick=()=>{pend=[];$('#tray').innerHTML='';$('#trayb').style.display='none'};
+$('#tok').onclick=async()=>{for(const f of pend){const id=await saveImg(f);if(id)cfg.photos.push({id,cap:''})}sv();$('#tno').click();renderGal()};
+let drag=-1;async function renderGal(){const g=$('#gal');g.innerHTML=cfg.photos.length?'':'<p class="sub">ยังไม่มีรูป กด “+ เลือกรูป” ได้เลย</p>';for(let i=0;i<cfg.photos.length;i++){const ph=cfg.photos[i],u=await url(ph.id),p=document.createElement('div');p.className='pol';p.draggable=true;p.innerHTML=`<div class="ph"><img src="${u}" alt=""></div><input class="cap" placeholder="เขียนคำบรรยาย" value="${esc(ph.cap)}"><div class="ctl"><button class="btn sm ghost" data-a="l">◀</button><button class="btn sm ghost" data-a="r">▶</button><button class="btn sm ghost" data-a="c">เปลี่ยน</button><button class="btn sm ghost" data-a="d">ลบ</button></div>`;
+$('.ph',p).onclick=()=>{$('#lbi').src=u;$('#lbc').textContent=ph.cap;$('#lb').classList.add('on')};$('.cap',p).oninput=e=>{ph.cap=e.target.value;sv()};
+p.ondragstart=()=>drag=i;p.ondragover=e=>e.preventDefault();p.ondrop=()=>{if(drag<0||drag==i)return;cfg.photos.splice(i,0,cfg.photos.splice(drag,1)[0]);drag=-1;sv();renderGal()};
+$$('.ctl button',p).forEach(b=>b.onclick=async()=>{const a=b.dataset.a;if(a=='l'&&i>0)[cfg.photos[i-1],cfg.photos[i]]=[cfg.photos[i],cfg.photos[i-1]];if(a=='r'&&i<cfg.photos.length-1)[cfg.photos[i+1],cfg.photos[i]]=[cfg.photos[i],cfg.photos[i+1]];if(a=='d'){await del(ph.id);cfg.photos.splice(i,1)}if(a=='c'){const f=document.createElement('input');f.type='file';f.accept='image/jpeg,image/png,image/webp';f.onchange=async()=>{if(!f.files[0]||!await confirmPick([f.files[0]]))return;const n=await saveImg(f.files[0],ph.id);if(n){ph.id=n;sv();renderGal();toast('บันทึกรูปแล้ว')}};f.click();return}sv();renderGal()});g.appendChild(p)}}
+$('#lbx').onclick=()=>$('#lb').classList.remove('on');
+// questions
+function renderQ(i){const L=cfg.qs.filter(q=>q.on),box=$('#qa');if(!L.length){box.innerHTML='<p class="sub">ยังไม่มีคำถาม</p>';return}if(i>=L.length){box.innerHTML='<p class="serif" style="font-size:26px">ขอบคุณที่ตอบนะ ♥</p><p class="sub">เก็บคำตอบทั้งหมดไว้ให้แล้ว</p>';return}
+const q=L[i];box.innerHTML=`<p class="serif" style="font-size:26px;margin-top:0">${esc(q.q)}</p>${q.t=='area'?`<textarea placeholder="${esc(q.ph)}">${esc(ans[q.id]||'')}</textarea>`:`<input type="text" placeholder="${esc(q.ph)}" value="${esc(ans[q.id]||'')}">`}<p class="sub serif" id="rv" style="font-size:22px;display:none"></p><button class="btn" id="qs" style="margin-top:12px">ส่งคำตอบ</button>`;
+$('#qs').onclick=()=>{const v=$('textarea,input',box).value.trim();if(!v){toast('พิมพ์คำตอบก่อนนะ');return}ans[q.id]=v;try{localStorage.setItem('bw_ans',JSON.stringify(ans))}catch{toast('บันทึกคำตอบไม่ได้')}burst(innerWidth/2,innerHeight/2,14);if(q.rv){$('#rv').textContent=cfg.dt+' ❤️';$('#rv').style.display='block';$('#qs').textContent='ข้อต่อไป';$('#qs').onclick=()=>renderQ(i+1)}else renderQ(i+1)}}
+$('#rev').onclick=()=>{const a=$('#ans');a.style.display=a.style.display=='none'?'block':'none';a.innerHTML=cfg.qs.filter(q=>ans[q.id]).map(q=>`<p><b>${esc(q.q)}</b><br>${esc(ans[q.id])}</p>`).join('')||'ยังไม่มีคำตอบ'};
+// letter
+let skipT=false,typing=false;function resetLetter(){skipT=true;$('#env').classList.remove('open');$('#env').style.display='';$('#lh').style.display='';$('#paper').className='paper';$('#paper').textContent='';$('#skip').style.display=$('#n5').style.display='none'}
+$('#env').onclick=async()=>{if(typing)return;typing=true;skipT=false;$('#env').classList.add('open');chime(440);await new Promise(r=>setTimeout(r,900));$('#env').style.display='none';$('#lh').style.display='none';const p=$('#paper');p.classList.add('on');$('#skip').style.display='inline-block';const t=cfg.letter,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;for(let i=1;i<=t.length&&!skipT&&!rm;i++){p.textContent=t.slice(0,i);await new Promise(r=>setTimeout(r,t[i-1]=='\n'?200:28))}if(!skipT||rm||true)p.textContent=t;$('#skip').style.display='none';$('#n5').style.display='inline-block';typing=false};
+$('#skip').onclick=()=>{skipT=true};
+// ending
+const E=$('#end');for(let i=0;i<70;i++){const s=document.createElement('div');s.className='star';s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:-${Math.random()*3}s`;E.appendChild(s)}
+async function ending(){const u=await url(cfg.cover||cfg.photos[0]?.id||cfg.slots.fav);const ci=$('#ci');ci.style.display=u?'block':'none';if(u)ci.src=u;['e1','e2','e3'].forEach(k=>{$('#'+k).textContent=cfg[k];$('#'+k).style.opacity=0});$('#rp').style.opacity=0;requestAnimationFrame(()=>setTimeout(()=>{['e1','e2','e3','rp'].forEach(k=>$('#'+k).style.opacity=1)},60));burst(innerWidth/2,innerHeight*.6,30)}
+$('#rp').onclick=()=>go(0);
+// admin
+const A=$('#adm'),F=$('#af');$('#gear').onclick=()=>{if(SRV&&!pw){F.innerHTML='<label>รหัสผ่านผู้ดูแล</label><input type="password" id="apw"><button class="btn sm" id="apo" style="margin-top:10px">เข้าสู่ระบบ</button>';A.classList.add('on');$('#apo').onclick=async()=>{const p=$('#apw').value,r=await fetch('/api/config?auth=1',{headers:{'x-admin-password':p}}).catch(()=>null);if(r&&r.ok){pw=p;sessionStorage.setItem('apw',p);buildAdm()}else toast('รหัสผ่านไม่ถูกต้อง')};return}buildAdm();A.classList.add('on')};$('#acl').onclick=()=>A.classList.remove('on');$('#apv').onclick=()=>{A.classList.remove('on');go(0)};
+function buildAdm(){const f=(k,l,a)=>`<label>${l}</label>${a?`<textarea data-k="${k}">${esc(cfg[k])}</textarea>`:`<input type="text" data-k="${k}" value="${esc(cfg[k])}">`}`;
+F.innerHTML=f('name','ชื่อแฟน')+f('bt','หัวข้อวันเกิด')+f('bw','ข้อความอวยพร',1)+f('wish','ข้อความหลังเป่าเทียน',1)+f('st','ข้อความ Our Story (วันที่เริ่มคบ)',1)+f('dt','เฉลยคำถามวันที่เริ่มคบ')+f('letter','จดหมาย',1)+f('e1','ฉากจบ บรรทัด 1')+f('e2','ฉากจบ บรรทัด 2')+f('e3','ฉากจบ บรรทัด 3')+
+`<label>ธีมสี</label><div class="row"><input type="color" data-k="p1" value="${cfg.p1}"><input type="color" data-k="p2" value="${cfg.p2}"><input type="color" data-k="p3" value="${cfg.p3}"></div><label>รูปหน้าปก (ฉากจบ)</label><input type="file" id="acv" accept="image/jpeg,image/png,image/webp"><label>เพลง MP3</label><input type="file" id="amu" accept="audio/mpeg,audio/mp3"><label>คำถาม (ติ๊ก = เปิดใช้)</label><div id="aq"></div><button class="btn sm" id="aqa">+ เพิ่มคำถาม</button><p class="sub" style="font-size:12px">ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้ (localStorage/IndexedDB) จึงไม่ย้ายตามเครื่อง และไม่แชร์ให้เครื่องอื่น</p><button class="btn sm ghost" id="arst">รีเซ็ตข้อความ/ธีมเป็นค่าเริ่มต้น</button>`;
+$$('[data-k]',F).forEach(e=>e.oninput=()=>{cfg[e.dataset.k]=e.value;sv();theme();fill()});
+$('#acv').onchange=async e=>{const n=e.target.files[0]&&await saveImg(e.target.files[0],cfg.cover);if(n){cfg.cover=n;sv();toast('เปลี่ยนรูปหน้าปกแล้ว')}};
+$('#amu').onchange=async e=>{const f=e.target.files[0];if(f){if(SRV){toast('กำลังอัปโหลดเพลง...');const u=await uplBig(f);if(!u)return;cfg.music=u;sv()}else await put('music',f);toast('บันทึกเพลงแล้ว');au.pause();au.removeAttribute('src');if(await loadMusic()){$('#music').style.display='flex';au.play().catch(()=>{})}}};
+const aq=()=>{$('#aq').innerHTML=cfg.qs.map((q,i)=>`<div class="row"><input type="checkbox" ${q.on?'checked':''} data-i="${i}"><input type="text" value="${esc(q.q)}" data-i="${i}"><button class="btn sm ghost" data-d="${i}">ลบ</button></div>`).join('');$$('#aq input[type=checkbox]').forEach(c=>c.onchange=()=>{cfg.qs[c.dataset.i].on=c.checked?1:0;sv()});$$('#aq input[type=text]').forEach(c=>c.oninput=()=>{cfg.qs[c.dataset.i].q=c.value;sv()});$$('#aq [data-d]').forEach(b=>b.onclick=()=>{cfg.qs.splice(b.dataset.d,1);sv();aq()})};aq();
+$('#aqa').onclick=()=>{cfg.qs.push({id:uid(),t:'area',on:1,q:'คำถามใหม่',ph:'พิมพ์คำตอบ...'});sv();aq()};
+$('#arst').onclick=()=>{if(!confirm('รีเซ็ตข้อความและธีม? (รูป เพลง และคำตอบไม่หาย)'))return;cfg={...DEF,photos:cfg.photos,slots:cfg.slots,cover:cfg.cover};sv();theme();fill();buildAdm()}}
+// โหมดเซิร์ฟเวอร์ (Vercel + Blob): รูป/ข้อความที่เผยแพร่เก็บบนเซิร์ฟเวอร์ ทุกเครื่องเห็นเหมือนกัน; คำตอบส่วนตัวยังอยู่ในเครื่องผู้ตอบ
+let SRV=false,BIG=false,pw=sessionStorage.getItem('apw')||'';const hd=()=>({'x-admin-password':pw});
+async function upl(b,t){try{const r=await fetch('/api/media',{method:'POST',headers:{...hd(),'Content-Type':'application/octet-stream','x-type':t},body:b});if(r.status==401){toast('รหัสผ่านไม่ถูกต้อง');return null}if(!r.ok)throw 0;return(await r.json()).url}catch{toast('อัปโหลดขึ้นเซิร์ฟเวอร์ไม่สำเร็จ');return null}}
+function delSrv(u){return fetch('/api/media?url='+encodeURIComponent(u),{method:'DELETE',headers:hd()}).catch(()=>{})}
+const delSrv0=delSrv;function srvSave(){const a=$('#ast');if(a)a.textContent='มีการแก้ไขที่ยังไม่ได้บันทึก — กดปุ่ม "บันทึก"'}
+fetch('/api/config').then(r=>r.ok?r.json():null).then(j=>{if(!j||!('cfg' in j))return;SRV=true;BIG=!!j.big;if(j.cfg){cfg={...DEF,...j.cfg};theme();go(cur)}}).catch(()=>{});
+async function uplBig(f){if(BIG){try{const r=await fetch('/api/media',{method:'POST',headers:{...hd(),'Content-Type':'application/octet-stream','x-type':'audio/mpeg'},body:f});if(!r.ok)throw 0;return(await r.json()).url}catch{toast('อัปโหลดเพลงไม่สำเร็จ');return null}}try{const{upload}=await import('https://esm.sh/@vercel/blob@1/client');const r=await upload('media/aud-'+Date.now()+'.mp3',f,{access:'public',handleUploadUrl:'/api/upload',clientPayload:pw,contentType:'audio/mpeg'});return r.url}catch{toast('อัปโหลดเพลงไม่สำเร็จ');return null}}
+// ปุ่มบันทึก: ย้ายรูป/เพลงที่ยังอยู่ในเครื่องขึ้นเซิร์ฟเวอร์ แล้วบันทึกการตั้งค่า และอ่านกลับมาตรวจว่าครบ
+async function saveAll(){const b=$('#asv'),st=$('#ast');b.disabled=true;
+try{try{localStorage.setItem('an_x','1');localStorage.removeItem('an_x');localStorage.setItem('bw_cfg',JSON.stringify(cfg))}catch{}
+if(!SRV){st.textContent='บันทึกในเครื่องนี้แล้ว (ยังไม่ได้ต่อเซิร์ฟเวอร์)';toast('บันทึกในเครื่องนี้แล้ว ลิงก์ที่แชร์จะยังไม่เห็นรูป ต้อง deploy บน Vercel');return}
+if(!pw){toast('ใส่รหัสผ่านก่อน');return}
+const mig=async id=>{if(!id||/^(https?:|\/media\/)/.test(id))return id;const bl=await get(id);if(!bl)return null;const u=await upl(bl,'image/webp');if(!u)throw 0;return u};
+let n=0;const tot=cfg.photos.length+Object.keys(cfg.slots).length+(cfg.cover?1:0),step=()=>{n++;st.textContent='กำลังอัปโหลด '+n+'/'+tot};
+for(const p of cfg.photos){p.id=await mig(p.id);step()}cfg.photos=cfg.photos.filter(p=>p.id);
+for(const k of Object.keys(cfg.slots)){const u=await mig(cfg.slots[k]);if(u)cfg.slots[k]=u;else delete cfg.slots[k];step()}
+if(cfg.cover){cfg.cover=await mig(cfg.cover);step()}
+if(!cfg.music){const m=await get('music').catch(()=>null);if(m){st.textContent='กำลังอัปโหลดเพลง...';const u=await uplBig(m);if(!u)throw 0;cfg.music=u}}
+const r=await fetch('/api/config',{method:'PUT',headers:{...hd(),'Content-Type':'application/json'},body:JSON.stringify(cfg)});if(!r.ok)throw 0;
+const c=(await(await fetch('/api/config')).json()).cfg;if(!c||c.photos.length!=cfg.photos.length||(!!c.music)!=(!!cfg.music))throw 0;
+try{localStorage.setItem('bw_cfg',JSON.stringify(cfg))}catch{}
+st.textContent='บันทึกขึ้นเซิร์ฟเวอร์แล้ว '+new Date().toLocaleTimeString('th-TH')+' · รูป '+cfg.photos.length+' รูป'+(cfg.music?' · มีเพลง':'');toast('บันทึกแล้ว ส่งลิงก์ให้ดูได้เลย');renderGal()}
+catch{st.textContent='บันทึกไม่สำเร็จ กดบันทึกอีกครั้ง';toast('บันทึกไม่สำเร็จ ลองอีกครั้ง')}finally{b.disabled=false}}
+$('#asv').onclick=saveAll;
+theme();go(0);navigator.storage?.persist?.().catch(()=>{});
+
+// ตกแต่ง: แสงฟุ้ง ดอกไม้ ดาวระยิบ + จุดบอกความคืบหน้า
+(function(){const f=`<svg viewBox="0 0 100 100"><g fill="#f7c8d8" stroke="#e8a9b4" stroke-width="1">${[0,72,144,216,288].map(a=>`<ellipse cx="50" cy="26" rx="14" ry="22" transform="rotate(${a} 50 50)"/>`).join('')}</g><circle cx="50" cy="50" r="10" fill="#f3d59b"/></svg>`;
+[['#f7c8d8','-80px','-60px',320],['#d9ccf2','auto','-90px',380,'-100px'],['#c9e2f5','30%','40%',300]].forEach((o,i)=>{const d=document.createElement('div');d.className='orb';d.style.cssText=`background:${o[0]};width:${o[3]}px;height:${o[3]}px;top:${i==1?'auto':o[1]};bottom:${i==1?'-100px':'auto'};left:${i==2?o[2]:'auto'};right:${i==1?'-90px':'auto'};${i==0?'left:-80px':''}`;H.appendChild(d)});
+[['-40px','-30px','',''],['','-40px','-30px',''],['-50px','','','-30px'],['','','-40px','-40px']].forEach((p,i)=>{const d=document.createElement('div');d.className='fw';d.innerHTML=f;d.style.cssText=`${p[0]?'top:'+p[0]+';':''}${p[2]?'bottom:'+p[2]+';':''}${p[1]&&i%2?'right:'+p[1]+';':'left:-40px;'}width:${110+i*18}px;animation-delay:-${i*2}s`;if(i%2)d.style.left='auto';if(i%2)d.style.right='-40px';if(i<2)d.style.top='-30px';else d.style.bottom='-30px';H.appendChild(d)});
+for(let i=0;i<26;i++){const t=document.createElement('span');t.className='tw';t.textContent='✦';t.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;font-size:${8+Math.random()*10}px;animation-delay:-${Math.random()*3}s`;H.appendChild(t)}
+const D=$('#dots');D.innerHTML=ids.map(()=>'<i></i>').join('');const _g=go;go=i=>{_g(i);$$('#dots i').forEach((e,k)=>e.classList.toggle('on',k==i));D.style.display=i==6?'none':'flex'};go(0)})();
+</script></body></html>
